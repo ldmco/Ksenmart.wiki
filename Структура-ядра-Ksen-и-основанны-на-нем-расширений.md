@@ -14,8 +14,6 @@
 
 ```php
 JDispatcher::getInstance()->trigger('onLoadKsen', array('ksenmart.KSM', array('admin', 'common'), array(), array('angularJS' => 0, 'admin' => true)));
-
-KSLoader::loadLocalHelpers(array('common'));
 ```
 Для конфигурирование ядра необходимо передать вторым параметром метода ```JDispatcher::trigger()```  массив значений, где:
 
@@ -23,3 +21,9 @@ KSLoader::loadLocalHelpers(array('common'));
 * вторым параметром - группы хелпперов которые необходимо загрузить
 * третьим параметром - имена хелперов внутри групп, которые не должны загружаться
 * четвертым параметром - недокументируемые параметры кофнфигурирования ядра
+
+Для загрузки локальных хелпперов необходимо во входном файле расширения, после вызова триггера ядра, выполнить метод `KSLoader::loadLocalHelpers(array $groupsHelpers)`:
+
+```php 
+KSLoader::loadLocalHelpers(array('common'));
+```
